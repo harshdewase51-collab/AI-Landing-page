@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroPilot AI SaaS Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --arctic: #F1F6F4;
+      --forsythia: #FFC801;
+      --nocturnal: #114C5A;
+      --mint: #D9E8E2;
+      --saffron: #FF9932;
+      --noir: #172B36;
+      --bg: #F1F6F4;
+      --surface: #ffffff;
+      --surface-soft: #D9E8E2;
+      --text: #172B36;
+      --muted: #4f6870;
+      --line: rgba(17, 76, 90, 0.16);
+      --primary: #114C5A;
+      --primary-dark: #172B36;
+      --accent: #FF9932;
+      --highlight: #FFC801;
+      --success: #114C5A;
+      --shadow: 0 22px 60px rgba(23, 43, 54, 0.14);
+      --heading-font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --body-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--body-font);
+      color: var(--text);
+      background:
+        linear-gradient(90deg, rgba(217, 232, 226, 0.82) 0 36%, rgba(255, 200, 1, 0.12) 36% 64%, rgba(17, 76, 90, 0.08) 64% 100%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(241, 246, 244, 0.9);
+      border-bottom: 1px solid rgba(17, 76, 90, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-family: var(--heading-font);
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      color: var(--noir);
+      background: var(--highlight);
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      font-family: var(--heading-font);
+      font-size: 0.92rem;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: var(--arctic);
+      background: var(--primary);
+      box-shadow: 0 12px 28px rgba(17, 76, 90, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-light {
+      color: var(--primary-dark);
+      background: var(--mint);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      padding: 76px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.78fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      color: var(--primary-dark);
+      background: var(--mint);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-family: var(--heading-font);
+    }
+
+    h1,
+    h2,
+    h3,
+    .metric strong,
+    .price strong {
+      font-family: var(--heading-font);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(2.45rem, 6vw, 4.9rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-panel {
+      padding: 20px;
+      color: var(--arctic);
+      background:
+        linear-gradient(135deg, rgba(255, 200, 1, 0.2), transparent 42%),
+        linear-gradient(160deg, var(--nocturnal), var(--noir));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      padding: 7px 10px;
+      color: var(--noir);
+      background: var(--highlight);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric {
+      min-height: 104px;
+      padding: 16px;
+      color: var(--noir);
+      background: var(--arctic);
+      border: 1px solid rgba(241, 246, 244, 0.28);
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .wide-metric {
+      grid-column: 1 / -1;
+      min-height: 124px;
+      background: var(--saffron);
+      border-color: rgba(255, 153, 50, 0.45);
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      max-width: 620px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      color: var(--muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      grid-auto-rows: 210px;
+      gap: 16px;
+    }
+
+    .feature-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .feature-card:hover,
+    .feature-card.active {
+      border-color: rgba(17, 76, 90, 0.58);
+      box-shadow: 0 14px 34px rgba(17, 76, 90, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .feature-card.large {
+      grid-row: span 2;
+    }
+
+    .feature-card.wide {
+      grid-column: span 2;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      color: var(--arctic);
+      background: var(--primary);
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    .feature-card:nth-child(2) .feature-icon,
+    .feature-card:nth-child(4) .feature-icon {
+      color: var(--noir);
+      background: var(--highlight);
+    }
+
+    .feature-card:nth-child(3) .feature-icon {
+      color: var(--noir);
+      background: var(--accent);
+    }
+
+    .feature-card.large {
+      color: var(--arctic);
+      background: var(--nocturnal);
+    }
+
+    .feature-card.large p {
+      color: rgba(241, 246, 244, 0.82);
+    }
+
+    .feature-card.wide {
+      background:
+        linear-gradient(90deg, var(--mint), rgba(255, 200, 1, 0.42));
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+    }
+
+    .accordion {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .accordion-item + .accordion-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 64px;
+      padding: 0 18px;
+      background: var(--surface);
+      border: 0;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 850;
+      text-align: left;
+    }
+
+    .chevron {
+      transition: transform 180ms ease;
+    }
+
+    .accordion-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 18px 18px;
+      color: var(--muted);
+    }
+
+    .accordion-item.open .accordion-panel {
+      display: block;
+    }
+
+    .pricing-shell {
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .pricing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .billing-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(100%, 310px);
+      padding: 4px;
+      background: var(--mint);
+      border-radius: 8px;
+    }
+
+    .billing-toggle button {
+      min-height: 42px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .billing-toggle button.active {
+      color: var(--noir);
+      background: var(--highlight);
+    }
+
+    .currency-select {
+      min-height: 48px;
+      min-width: 150px;
+      padding: 0 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .plan.featured {
+      border-color: var(--primary);
+      box-shadow: 0 16px 36px rgba(17, 76, 90, 0.18);
+    }
+
+    .plan-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      padding: 6px 9px;
+      color: var(--noir);
+      background: var(--highlight);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .price {
+      display: flex;
+      align-items: end;
+      gap: 6px;
+      margin: 16px 0 6px;
+    }
+
+    .price strong {
+      font-size: 2.45rem;
+      line-height: 1;
+    }
+
+    .price span,
+    .billing-note {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .savings {
+      min-height: 24px;
+      color: var(--success);
+      font-size: 0.9rem;
+      font-weight: 850;
+    }
+
+    .plan ul {
+      display: grid;
+      gap: 11px;
+      margin: 22px 0;
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .plan li::before {
+      content: "\2713";
+      margin-right: 9px;
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    .plan .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .proof {
+      background:
+        linear-gradient(90deg, rgba(255, 200, 1, 0.16), transparent 32%, rgba(255, 153, 50, 0.15)),
+        var(--noir);
+      color: var(--arctic);
+    }
+
+    .proof .section-head p {
+      color: rgba(241, 246, 244, 0.76);
+    }
+
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      min-height: 76px;
+      color: var(--arctic);
+      background: rgba(17, 76, 90, 0.62);
+      border: 1px solid rgba(241, 246, 244, 0.13);
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review {
+      min-height: 190px;
+      padding: 20px;
+      background: rgba(17, 76, 90, 0.5);
+      border: 1px solid rgba(241, 246, 244, 0.13);
+      border-radius: 8px;
+    }
+
+    .review p {
+      color: var(--arctic);
+      margin-bottom: 18px;
+    }
+
+    .review strong {
+      display: block;
+    }
+
+    .review span {
+      color: rgba(241, 246, 244, 0.68);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      background: var(--mint);
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .hero-grid,
+      .plans,
+      .reviews {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+      }
+
+      .features-grid {
+        display: none;
+      }
+
+      .accordion {
+        display: block;
+      }
+
+      .pricing-shell {
+        padding: 18px;
+      }
+
+      .pricing-controls {
+        align-items: stretch;
+      }
+
+      .billing-toggle,
+      .currency-select {
+        width: 100%;
+      }
+
+      .logos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wide-metric {
+        grid-column: auto;
+      }
+
+      .price strong {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">N</span>
+        NeuroPilot
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#proof">Reviews</a>
+      </div>
+      <a class="btn btn-primary" href="#pricing">Start Free</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI workflow platform for growing teams</span>
+          <h1>Launch smarter campaigns with one AI command center.</h1>
+          <p class="hero-copy">
+            NeuroPilot helps teams write, analyze, automate, and optimize customer journeys from a clean SaaS dashboard.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">View Pricing</a>
+            <a class="btn btn-light" href="#features">Explore Features</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Product dashboard preview">
+          <div class="dashboard-top">
+            <strong>AI Performance</strong>
+            <span class="status-pill">Live</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Tasks automated</span>
+              <strong>84%</strong>
+            </div>
+            <div class="metric">
+              <span>Response time</span>
+              <strong>2.4s</strong>
+            </div>
+            <div class="metric wide-metric">
+              <span>Monthly growth forecast</span>
+              <strong>+31%</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything your AI team needs in one workspace.</h2>
+          <p>Desktop shows a bento grid. Mobile automatically becomes an accordion and keeps the same selected feature while resizing.</p>
+        </div>
+
+        <div class="features-grid" id="desktopFeatures" aria-label="Feature bento grid"></div>
+        <div class="accordion" id="mobileFeatures" aria-label="Feature accordion"></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pricing that updates from data, not hardcoded text.</h2>
+          <p>Switch monthly or annual billing, change currency, and prices are calculated automatically from plan objects.</p>
+        </div>
+
+        <div class="pricing-shell">
+          <div class="pricing-controls">
+            <div class="billing-toggle" aria-label="Billing cycle">
+              <button class="active" data-billing="monthly" type="button">Monthly</button>
+              <button data-billing="annual" type="button">Annual -20%</button>
+            </div>
+
+            <select class="currency-select" id="currencySelect" aria-label="Currency switcher">
+              <option value="INR">&#8377; INR</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">&euro; EUR</option>
+            </select>
+          </div>
+
+          <div class="plans" id="plans"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" id="proof">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trusted by modern product teams.</h2>
+          <p>Teams use NeuroPilot to move faster without losing control over quality, insights, or customer experience.</p>
+        </div>
+
+        <div class="logos" aria-label="Customer logos">
+          <div class="logo">Apex</div>
+          <div class="logo">BrightLab</div>
+          <div class="logo">Cloudora</div>
+          <div class="logo">DataNest</div>
+          <div class="logo">FlowHQ</div>
+        </div>
+
+        <div class="reviews">
+          <article class="review">
+            <p>"The annual pricing switch and AI workflows made our launch planning much easier."</p>
+            <strong>Riya Sharma</strong>
+            <span>Growth Lead, Apex</span>
+          </article>
+          <article class="review">
+            <p>"We replaced three disconnected tools with one dashboard our whole team understands."</p>
+            <strong>Arjun Mehta</strong>
+            <span>Founder, BrightLab</span>
+          </article>
+          <article class="review">
+            <p>"The insights are fast, clear, and useful enough for daily decision making."</p>
+            <strong>Neha Kapoor</strong>
+            <span>Product Manager, Cloudora</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 NeuroPilot AI. Built for fast-moving SaaS teams.</div>
+  </footer>
+
+  <script>
+    const features = [
+      {
+        title: "AI Campaign Builder",
+        icon: "AI",
+        size: "large",
+        description: "Create landing copy, emails, and audience messages from a single goal prompt."
+      },
+      {
+        title: "Smart Analytics",
+        icon: "UP",
+        size: "",
+        description: "Turn customer activity into clear insights, trends, and growth suggestions."
+      },
+      {
+        title: "Workflow Automation",
+        icon: "GO",
+        size: "",
+        description: "Automate repetitive marketing and support tasks with simple AI playbooks."
+      },
+      {
+        title: "Team Collaboration",
+        icon: "TM",
+        size: "wide",
+        description: "Share prompts, approve content, and keep every team member aligned in real time."
+      }
+    ];
+
+    const currencies = {
+      INR: { symbol: "\u20B9", rate: 1, locale: "en-IN" },
+      USD: { symbol: "$", rate: 0.012, locale: "en-US" },
+      EUR: { symbol: "\u20AC", rate: 0.011, locale: "de-DE" }
+    };
+
+    const plans = [
+      {
+        name: "Basic",
+        monthlyPriceINR: 1000,
+        description: "For solo creators and small experiments.",
+        features: ["3 AI projects", "Basic analytics", "Email support"]
+      },
+      {
+        name: "Pro",
+        monthlyPriceINR: 2500,
+        description: "For growing teams that need automation.",
+        popular: true,
+        features: ["20 AI projects", "Advanced analytics", "Automation workflows", "Priority support"]
+      },
+      {
+        name: "Enterprise",
+        monthlyPriceINR: 6000,
+        description: "For larger teams with custom AI needs.",
+        features: ["Unlimited projects", "Custom workflows", "Team permissions", "Dedicated success manager"]
+      }
+    ];
+
+    const state = {
+      billing: "monthly",
+      currency: "INR",
+      activeFeature: 0
+    };
+
+    const desktopFeatures = document.querySelector("#desktopFeatures");
+    const mobileFeatures = document.querySelector("#mobileFeatures");
+    const plansContainer = document.querySelector("#plans");
+    const currencySelect = document.querySelector("#currencySelect");
+    const billingButtons = document.querySelectorAll("[data-billing]");
+
+    function calculatePrice(monthlyPriceINR, billing, currencyCode) {
+      const annualDiscount = 0.2;
+      const baseINR = billing === "annual"
+        ? monthlyPriceINR * 12 * (1 - annualDiscount)
+        : monthlyPriceINR;
+
+      return baseINR * currencies[currencyCode].rate;
+    }
+
+    function formatPrice(value, currencyCode) {
+      const currency = currencies[currencyCode];
+      return new Intl.NumberFormat(currency.locale, {
+        maximumFractionDigits: currencyCode === "INR" ? 0 : 2
+      }).format(value);
+    }
+
+    function renderFeatures() {
+      desktopFeatures.innerHTML = features.map((feature, index) => `
+        <article class="feature-card ${feature.size} ${state.activeFeature === index ? "active" : ""}" data-feature-index="${index}" tabindex="0">
+          <span class="feature-icon">${feature.icon}</span>
+          <div>
+            <h3>${feature.title}</h3>
+            <p>${feature.description}</p>
+          </div>
+        </article>
+      `).join("");
+
+      mobileFeatures.innerHTML = features.map((feature, index) => `
+        <div class="accordion-item ${state.activeFeature === index ? "open" : ""}">
+          <button class="accordion-trigger" data-feature-index="${index}" type="button" aria-expanded="${state.activeFeature === index}">
+            <span>${feature.title}</span>
+            <span class="chevron">v</span>
+          </button>
+          <div class="accordion-panel">
+            ${feature.description}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPricing() {
+      plansContainer.innerHTML = plans.map((plan) => {
+        const currentPrice = calculatePrice(plan.monthlyPriceINR, state.billing, state.currency);
+        const monthlyTotal = calculatePrice(plan.monthlyPriceINR, "monthly", state.currency) * 12;
+        const annualTotal = calculatePrice(plan.monthlyPriceINR, "annual", state.currency);
+        const savings = monthlyTotal - annualTotal;
+        const billingLabel = state.billing === "annual" ? "/year" : "/month";
+        const savingsText = state.billing === "annual"
+          ? `You save ${currencies[state.currency].symbol}${formatPrice(savings, state.currency)} yearly`
+          : "";
+
+        return `
+          <article class="plan ${plan.popular ? "featured" : ""}">
+            <div class="plan-label">
+              <h3>${plan.name}</h3>
+              ${plan.popular ? '<span class="badge">Popular</span>' : ""}
+            </div>
+            <p class="billing-note">${plan.description}</p>
+            <div class="price">
+              <strong>${currencies[state.currency].symbol}${formatPrice(currentPrice, state.currency)}</strong>
+              <span>${billingLabel}</span>
+            </div>
+            <div class="savings">${savingsText}</div>
+            <ul>
+              ${plan.features.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+            <button class="btn ${plan.popular ? "btn-primary" : "btn-light"}" type="button">Choose ${plan.name}</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setActiveFeature(index) {
+      state.activeFeature = index;
+      renderFeatures();
+    }
+
+    desktopFeatures.addEventListener("click", (event) => {
+      const card = event.target.closest("[data-feature-index]");
+      if (card) setActiveFeature(Number(card.dataset.featureIndex));
+    });
+
+    desktopFeatures.addEventListener("keydown", (event) => {
+      const card = event.target.closest("[data-feature-index]");
+      if (card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        setActiveFeature(Number(card.dataset.featureIndex));
+      }
+    });
+
+    mobileFeatures.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-feature-index]");
+      if (trigger) setActiveFeature(Number(trigger.dataset.featureIndex));
+    });
+
+    billingButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        state.billing = button.dataset.billing;
+        billingButtons.forEach((item) => item.classList.toggle("active", item === button));
+        renderPricing();
+      });
+    });
+
+    currencySelect.addEventListener("change", () => {
+      state.currency = currencySelect.value;
+      renderPricing();
+    });
+
+    renderFeatures();
+    renderPricing();
+  </script>
+</body>
+</html>
